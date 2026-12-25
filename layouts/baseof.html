@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 <link rel="stylesheet" href="{{ $cssOverrides.RelPermalink }}">
 
-{{ $externals := slice "/js/js-yaml.js" "/js/octokit.js" }}
+{{ $externals := slice "/js/octokit.js" }}
 {{
     $jsBuildOpts := dict
         "format" "esm"
@@ -43,7 +43,6 @@
 }}
 
 {{ (resources.Get "js/octokit.js" | js.Build $jsBuildOpts).Publish }}
-{{ (resources.Get "js/js-yaml.js" | js.Build $jsBuildOpts).Publish }}
 
 {{ range .Resources.ByType "text" }}
     {{ if eq .MediaType.Type "text/javascript" }}

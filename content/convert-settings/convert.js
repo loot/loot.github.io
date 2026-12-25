@@ -1,5 +1,5 @@
 'use strict';
-import { load } from '/js/js-yaml.js';
+import { load, CORE_SCHEMA, mergeTag } from 'js-yaml';
 import TOML from '@ltd/j-toml';
 
 function upgradeOldYaml(yaml) {
@@ -39,7 +39,7 @@ function upgradeOldYaml(yaml) {
 
 function yamlToToml(evt) {
     try {
-        const settings = upgradeOldYaml(load(evt.target.value));
+        const settings = upgradeOldYaml(load(evt.target.value, { schema: CORE_SCHEMA.withTags(mergeTag) }));
 
         const options = {
             indent: 2,

@@ -1,5 +1,5 @@
 import { Octokit } from '/js/octokit.js';
-import { dump, load } from '/js/js-yaml.js';
+import { dump, load, CORE_SCHEMA, mergeTag } from 'js-yaml';
 
 // Globals
 ///////////////////
@@ -36,7 +36,7 @@ function isRegexEntry(name) {
 }
 
 function readMasterlist(response) {
-    const masterlist = load(response.data);
+    const masterlist = load(response.data, { schema: CORE_SCHEMA.withTags(mergeTag) });
     document.getElementById('progress').classList.add('hidden');
 
     /* Do search here. */
